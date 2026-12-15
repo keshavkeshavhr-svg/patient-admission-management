@@ -1,0 +1,22 @@
+databases:
+  - name: patient_management_db
+    databaseName: patient_management_db
+    user: patient_admin
+
+services:
+  - type: web
+    name: patient-admission-backend
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn patient_management.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.15
+      - key: DATABASE_URL
+        fromDatabase:
+          name: patient_management_db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
