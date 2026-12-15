@@ -1,3 +1,4 @@
+
 # Patient Admission Management System
 
 A full-stack web application for managing hospital patient admissions, built with React.js and Django REST Framework.
@@ -9,9 +10,12 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ## 🚀 Live Demo
 
-- **Frontend:** [Live Application URL - Will be added after deployment]
-- **Backend API:** [API URL - Will be added after deployment]
+- ## 🚀 Live Demo
+
+- **Frontend:** https://patient-admission-management-sandy.vercel.app/
+- **Backend API:** https://patient-admission-management-1-du7v.onrender.com/api/patients/
 - **GitHub Repository:** https://github.com/keshavkeshavhr-svg/patient-admission-management
+
 
 ---
 
