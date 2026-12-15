@@ -183,19 +183,24 @@ Multiple filters: ?ward=ICU&status=Admitted
 
 ## Screenshots
 
-(Screenshots will be added here after deployment)
+### Dashboard View
+![Dashboard](screenshots/dashboard.png)
 
-Dashboard View
-[Image blocked: Dashboard]
+### Add Patient Form
+![Add Patient](screenshots/add-patient.png)
 
-Add Patient Form
-[Image blocked: Add Patient]
+### Edit Patient Form
+![Edit Patient](screenshots/edit-patient.png)
 
-Edit Patient Form
-[Image blocked: Edit Patient]
+### Search Functionality
+![Search](screenshots/search.png)
 
-Mobile View
-[Image blocked: Mobile View]
+### Filter Functionality
+![Filter](screenshots/filter.png)
+
+### Mobile View
+![Mobile View](screenshots/mobile-view.png)
+
 
 ## Validation Rules
 
