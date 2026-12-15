@@ -19,16 +19,16 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ---
 
-### 📋 Table of Contents
+## 📋 Table of Contents
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Installation & Setup](#installation--setup)
-- [API Endpoints](#api-endpoints)
-- [Screenshots](#screenshots)
-- [Validation Rules](#validation-rules)
-- [Deployment](#deployment)
+- [Features](#-features)
+- [Tech Stack](#️-tech-stack)
+- [Project Structure](#-project-structure)
+- [Installation & Setup](#-installation--setup)
+- [API Endpoints](#-api-endpoints)
+- [Screenshots](#-screenshots)
+- [Validation Rules](#-validation-rules)
+- [Deployment](#-deployment)
 
 ---
 
