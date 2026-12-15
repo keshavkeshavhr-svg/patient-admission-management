@@ -4,6 +4,8 @@ import patientAPI from './services/api';
 import SearchBar from './components/SearchBar';
 import FilterBar from './components/FilterBar';
 import PatientList from './components/PatientList';
+import Modal from './components/Modal';
+import PatientForm from './components/PatientForm';
 
 function App() {
   const [patients, setPatients] = useState([]);
@@ -16,6 +18,10 @@ function App() {
     doctor: '',
     status: ''
   });
+
+  // Modal and form state
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingPatient, setEditingPatient] = useState(null);
 
   // Fetch patients on component mount and when filters/search change
   useEffect(() => {
@@ -68,10 +74,51 @@ function App() {
     });
   };
 
+  const handleAddPatient = () => {
+    setEditingPatient(null);
+    setIsModalOpen(true);
+  };
+
   const handleEdit = (patient) => {
-    // TODO: Open edit modal
-    console.log('Edit patient:', patient);
-    alert(`Edit functionality coming in next module!\nPatient: ${patient.name}`);
+    setEditingPatient(patient);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setEditingPatient(null);
+  };
+
+  const handleFormSubmit = async (formData) => {
+    try {
+      if (editingPatient) {
+        // Update existing patient
+        const response = await patientAPI.updatePatient(editingPatient.id, formData);
+        alert(response.message || `Patient "${formData.name}" updated successfully!`);
+      } else {
+        // Create new patient
+        const response = await patientAPI.createPatient(formData);
+        alert(response.message || `Patient "${formData.name}" added successfully!`);
+      }
+
+      handleCloseModal();
+      fetchPatients(); // Refresh the list
+    } catch (err) {
+      console.error('Error submitting form:', err);
+
+      // Display backend validation errors
+      if (err.response && err.response.data && err.response.data.errors) {
+        const errors = err.response.data.errors;
+        const errorMessages = Object.entries(errors)
+          .map(([field, messages]) => `${field}: ${messages.join(', ')}`)
+          .join('\n');
+        alert(`Validation Error:\n\n${errorMessages}`);
+      } else {
+        alert('Failed to save patient. Please check your input and try again.');
+      }
+
+      throw err; // Re-throw to keep modal open
+    }
   };
 
   const handleDelete = async (id, name) => {
@@ -98,8 +145,8 @@ function App() {
 
     if (confirmed) {
       try {
-        await patientAPI.dischargePatient(id);
-        alert(`Patient "${name}" has been marked as discharged.`);
+        const response = await patientAPI.dischargePatient(id);
+        alert(response.message || `Patient "${name}" has been marked as discharged.`);
         fetchPatients(); // Refresh the list
       } catch (err) {
         alert('Failed to discharge patient. Please try again.');
@@ -118,7 +165,7 @@ function App() {
       <main className="App-main">
         <div className="dashboard-header">
           <h2>Patient Dashboard</h2>
-          <button className="btn-add-patient">
+          <button className="btn-add-patient" onClick={handleAddPatient}>
             + Add New Patient
           </button>
         </div>
@@ -158,10 +205,24 @@ function App() {
           </>
         )}
       </main>
+
+      {/* Add/Edit Patient Modal */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title={editingPatient ? 'Edit Patient' : 'Add New Patient'}
+      >
+        <PatientForm
+          patient={editingPatient}
+          onSubmit={handleFormSubmit}
+          onCancel={handleCloseModal}
+        />
+      </Modal>
     </div>
   );
 }
 
 export default App;
+
 
 
