@@ -32,7 +32,7 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ---
 
-## ✨ Features
+## Features
 
 ### Core Functionality
 - ✅ **Add Patient** - Add new patients with complete information
@@ -54,7 +54,8 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
+
 
 ### Frontend
 - **React.js** - UI library
@@ -79,7 +80,7 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 Patient_admission/ ├── backend/ # Django Backend │ ├── patient_management/ # Django Project │ │ ├── settings.py # Configuration │ │ └── urls.py # URL routing │ │ │ ├── patients/ # Django App │ │ ├── models.py # Patient database model │ │ ├── serializers.py # DRF serializers │ │ ├── views.py # API endpoints │ │ ├── urls.py # App URL routing │ │ └── admin.py # Admin configuration │ │ │ ├── manage.py # Django management │ └── requirements.txt # Python dependencies │ ├── frontend/ # React Frontend │ ├── public/ │ │ └── index.html │ │ │ ├── src/ │ │ ├── components/ # React components │ │ │ ├── PatientList.js # Patient card grid │ │ │ ├── PatientForm.js # Add/Edit form │ │ │ ├── SearchBar.js # Search component │ │ │ ├── FilterBar.js # Filter component │ │ │ └── Modal.js # Modal dialog │ │ │ │ │ ├── services/ │ │ │ └── api.js # Axios API calls │ │ │ │ │ ├── App.js # Main component │ │ └── App.css # Styles │ │ │ └── package.json # Node dependencies │ ├── .gitignore # Git ignore rules └── README.md # Project documentation
 
@@ -87,7 +88,7 @@ Patient_admission/ ├── backend/ # Django Backend │ ├── patient_man
 
 ---
 
-## 🔧 Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
 - Python 3.8 or higher
@@ -160,7 +161,8 @@ bash
 npm start
 Frontend will run at http://localhost:3000/
 
-🔌 API Endpoints
+## API Endpoints
+
 Base URL: http://127.0.0.1:8000/api/
 
 Method	Endpoint	Description
@@ -178,7 +180,9 @@ Filter by Department: ?department=Cardiology
 Filter by Doctor: ?doctor=Dr. Sharma
 Filter by Status: ?status=Admitted
 Multiple filters: ?ward=ICU&status=Admitted
-📸 Screenshots
+
+## Screenshots
+
 (Screenshots will be added here after deployment)
 
 Dashboard View
@@ -193,7 +197,8 @@ Edit Patient Form
 Mobile View
 [Image blocked: Mobile View]
 
-✅ Validation Rules
+## Validation Rules
+
 Name
 Required field
 Must contain only letters, spaces, and periods
@@ -220,7 +225,8 @@ Cannot be a future date
 Status
 Options: Admitted, Discharged
 Defaults to "Admitted" for new patients
-🚀 Deployment
+
+## Deployment
 Frontend (Vercel/Netlify)
 Build command: npm run build
 Publish directory: build
