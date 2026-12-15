@@ -19,7 +19,7 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ---
 
-## 📋 Table of Contents
+### 📋 Table of Contents
 
 - [Features](#features)
 - [Tech Stack](#tech-stack)
