@@ -10,11 +10,9 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ## 🚀 Live Demo
 
-- ## 🚀 Live Demo
-
-- **Frontend:** https://patient-admission-management-sandy.vercel.app/
-- **Backend API:** https://patient-admission-management-1-du7v.onrender.com/api/patients/
-- **GitHub Repository:** https://github.com/keshavkeshavhr-svg/patient-admission-management
+**Frontend:** https://patient-admission-management-sandy.vercel.app/
+**Backend API:** https://patient-admission-management-1-du7v.onrender.com/api/patients/
+**GitHub Repository:** https://github.com/keshavkeshavhr-svg/patient-admission-management
 
 
 ---
@@ -83,7 +81,47 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ## Project Structure
 
-Patient_admission/ ├── backend/ # Django Backend │ ├── patient_management/ # Django Project │ │ ├── settings.py # Configuration │ │ └── urls.py # URL routing │ │ │ ├── patients/ # Django App │ │ ├── models.py # Patient database model │ │ ├── serializers.py # DRF serializers │ │ ├── views.py # API endpoints │ │ ├── urls.py # App URL routing │ │ └── admin.py # Admin configuration │ │ │ ├── manage.py # Django management │ └── requirements.txt # Python dependencies │ ├── frontend/ # React Frontend │ ├── public/ │ │ └── index.html │ │ │ ├── src/ │ │ ├── components/ # React components │ │ │ ├── PatientList.js # Patient card grid │ │ │ ├── PatientForm.js # Add/Edit form │ │ │ ├── SearchBar.js # Search component │ │ │ ├── FilterBar.js # Filter component │ │ │ └── Modal.js # Modal dialog │ │ │ │ │ ├── services/ │ │ │ └── api.js # Axios API calls │ │ │ │ │ ├── App.js # Main component │ │ └── App.css # Styles │ │ │ └── package.json # Node dependencies │ ├── .gitignore # Git ignore rules └── README.md # Project documentation
+```
+Patient_admission/
+├── backend/                      # Django Backend
+│   ├── patient_management/       # Django Project
+│   │   ├── settings.py           # Configuration
+│   │   └── urls.py               # URL routing
+│   │
+│   ├── patients/                 # Django App
+│   │   ├── models.py             # Patient database model
+│   │   ├── serializers.py        # DRF serializers
+│   │   ├── views.py              # API endpoints
+│   │   ├── urls.py               # App URL routing
+│   │   └── admin.py              # Admin configuration
+│   │
+│   ├── manage.py                 # Django management
+│   └── requirements.txt          # Python dependencies
+│
+├── frontend/                     # React Frontend
+│   ├── public/
+│   │   └── index.html
+│   │
+│   ├── src/
+│   │   ├── components/           # React components
+│   │   │   ├── PatientList.js    # Patient card grid
+│   │   │   ├── PatientForm.js    # Add/Edit form
+│   │   │   ├── SearchBar.js      # Search component
+│   │   │   ├── FilterBar.js      # Filter component
+│   │   │   └── Modal.js          # Modal dialog
+│   │   │
+│   │   ├── services/
+│   │   │   └── api.js            # Axios API calls
+│   │   │
+│   │   ├── App.js                # Main component
+│   │   └── App.css               # Styles
+│   │
+│   └── package.json              # Node dependencies
+│
+├── screenshots/                  # Application screenshots
+├── .gitignore                    # Git ignore rules
+└── README.md                     # Project documentation
+```
 
 
 
