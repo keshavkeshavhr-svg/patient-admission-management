@@ -30,6 +30,7 @@ A full-stack web application for managing hospital patient admissions, built wit
 - [Validation Rules](#-validation-rules)
 - [Deployment](#-deployment)
 
+
 ---
 
 ## Features
