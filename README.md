@@ -10,9 +10,9 @@ A full-stack web application for managing hospital patient admissions, built wit
 
 ## 🚀 Live Demo
 
-**Frontend:** https://patient-admission-management-sandy.vercel.app/
-**Backend API:** https://patient-admission-management-1-du7v.onrender.com/api/patients/
-**GitHub Repository:** https://github.com/keshavkeshavhr-svg/patient-admission-management
+- **Frontend:** https://patient-admission-management-sandy.vercel.app/
+- **Backend API:** https://patient-admission-management-1-du7v.onrender.com/api/patients/
+- **GitHub Repository:** https://github.com/keshavkeshavhr-svg/patient-admission-management
 
 
 ---
