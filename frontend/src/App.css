@@ -16,6 +16,7 @@ body {
 .App {
   min-height: 100vh;
   background-color: #f5f7fa;
+  width: 100%;
 }
 
 .App-header {
@@ -24,6 +25,7 @@ body {
   padding: 2.5rem;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 100%;
 }
 
 .App-header h1 {
@@ -41,6 +43,7 @@ body {
   max-width: 1400px;
   margin: 2.5rem auto;
   padding: 0 2.5rem 2.5rem 2.5rem;
+  width: 100%;
 }
 
 .dashboard-header {
@@ -50,6 +53,7 @@ body {
   margin-bottom: 2.5rem;
   padding-bottom: 1.5rem;
   border-bottom: 3px solid #e0e0e0;
+  width: 100%;
 }
 
 .dashboard-header h2 {
@@ -69,6 +73,7 @@ body {
   cursor: pointer;
   transition: all 0.3s;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  white-space: nowrap;
 }
 
 .btn-add-patient:hover {
@@ -82,6 +87,7 @@ body {
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   margin-bottom: 2rem;
+  width: 100%;
 }
 
 .patient-count p {
@@ -101,6 +107,7 @@ body {
   background: white;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
 }
 
 .loading p {
@@ -116,6 +123,7 @@ body {
   border-radius: 10px;
   border: 2px solid #f5c6cb;
   margin-bottom: 2rem;
+  width: 100%;
 }
 
 .error-message p {
@@ -124,9 +132,24 @@ body {
 }
 
 /* Responsive Design */
+@media (max-width: 1024px) {
+  .App-main {
+    max-width: 100%;
+    padding: 0 2rem 2rem 2rem;
+  }
+}
+
 @media (max-width: 768px) {
+  .App-header {
+    padding: 2rem 1.5rem;
+  }
+
   .App-header h1 {
     font-size: 1.8rem;
+  }
+
+  .App-header p {
+    font-size: 1rem;
   }
 
   .App-main {
@@ -142,16 +165,21 @@ body {
 
   .dashboard-header h2 {
     font-size: 1.8rem;
+    text-align: center;
   }
 
   .btn-add-patient {
     width: 100%;
   }
+
+  .patient-count {
+    text-align: center;
+  }
 }
 
 @media (max-width: 480px) {
   .App-header {
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1rem;
   }
 
   .App-header h1 {
@@ -159,8 +187,19 @@ body {
   }
 
   .App-header p {
+    font-size: 0.9rem;
+  }
+
+  .App-main {
+    padding: 0 1rem 1rem 1rem;
+  }
+
+  .dashboard-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn-add-patient {
     font-size: 1rem;
+    padding: 1rem 1.5rem;
   }
 }
-
-

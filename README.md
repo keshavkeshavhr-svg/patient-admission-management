@@ -1,0 +1,251 @@
+# Patient Admission Management System
+
+A full-stack web application for managing hospital patient admissions, built with React.js and Django REST Framework.
+
+**Developed by:** Keshav H R
+**Project:** DScribe - Full Stack Developer Intern Round 1 Task
+
+---
+
+## 🚀 Live Demo
+
+- **Frontend:** [Live Application URL - Will be added after deployment]
+- **Backend API:** [API URL - Will be added after deployment]
+- **GitHub Repository:** https://github.com/keshavkeshavhr-svg/patient-admission-management
+
+---
+
+## 📋 Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Installation & Setup](#installation--setup)
+- [API Endpoints](#api-endpoints)
+- [Screenshots](#screenshots)
+- [Validation Rules](#validation-rules)
+- [Deployment](#deployment)
+
+---
+
+## ✨ Features
+
+### Core Functionality
+- ✅ **Add Patient** - Add new patients with complete information
+- ✅ **View Patients** - Display all patients in a responsive card grid
+- ✅ **Edit Patient** - Update patient information
+- ✅ **Delete Patient** - Remove patients with confirmation dialog
+- ✅ **Discharge Patient** - Mark patients as discharged
+- ✅ **Search** - Real-time search by patient name
+- ✅ **Filter** - Filter patients by Ward, Department, Doctor, and Status
+- ✅ **Responsive Design** - Works seamlessly on mobile, tablet, and desktop
+
+### Validation
+- **Frontend Validation** - Instant feedback on user input
+- **Backend Validation** - Server-side data validation
+- **Name** - Letters, spaces, and periods only
+- **Age** - Must be between 0 and 120
+- **Admission Date** - Cannot be a future date
+- **Required Fields** - All fields must be filled
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **React.js** - UI library
+- **Axios** - HTTP client for API requests
+- **CSS3** - Styling and responsive design
+- **JavaScript ES6+** - Modern JavaScript features
+
+### Backend
+- **Python 3.13** - Programming language
+- **Django 6.1.4** - Web framework
+- **Django REST Framework 3.18.3** - RESTful API creation
+- **django-cors-headers 4.9.0** - Cross-Origin Resource Sharing
+- **django-filter 24.3** - Advanced filtering
+
+### Database
+- **MySQL 8.4.8** - Relational database
+- **mysqlclient 2.3.2** - MySQL database adapter
+
+### Version Control
+- **Git** - Version control system
+- **GitHub** - Code repository hosting
+
+---
+
+## 📁 Project Structure
+
+Patient_admission/ ├── backend/ # Django Backend │ ├── patient_management/ # Django Project │ │ ├── settings.py # Configuration │ │ └── urls.py # URL routing │ │ │ ├── patients/ # Django App │ │ ├── models.py # Patient database model │ │ ├── serializers.py # DRF serializers │ │ ├── views.py # API endpoints │ │ ├── urls.py # App URL routing │ │ └── admin.py # Admin configuration │ │ │ ├── manage.py # Django management │ └── requirements.txt # Python dependencies │ ├── frontend/ # React Frontend │ ├── public/ │ │ └── index.html │ │ │ ├── src/ │ │ ├── components/ # React components │ │ │ ├── PatientList.js # Patient card grid │ │ │ ├── PatientForm.js # Add/Edit form │ │ │ ├── SearchBar.js # Search component │ │ │ ├── FilterBar.js # Filter component │ │ │ └── Modal.js # Modal dialog │ │ │ │ │ ├── services/ │ │ │ └── api.js # Axios API calls │ │ │ │ │ ├── App.js # Main component │ │ └── App.css # Styles │ │ │ └── package.json # Node dependencies │ ├── .gitignore # Git ignore rules └── README.md # Project documentation
+
+
+
+---
+
+## 🔧 Installation & Setup
+
+### Prerequisites
+- Python 3.8 or higher
+- Node.js 14 or higher
+- MySQL 5.7 or higher
+- Git
+
+### Backend Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/keshavkeshavhr-svg/patient-admission-management.git
+   cd patient-admission-management
+Create and activate virtual environment
+
+bash
+
+cd backend
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# Mac/Linux
+source venv/bin/activate
+Install dependencies
+
+bash
+
+pip install -r requirements.txt
+Configure MySQL Database
+
+Create a MySQL database named patient_management_db
+Create a MySQL user with appropriate permissions
+Update 
+settings.py
+ with your database credentials
+Run migrations
+
+bash
+
+python manage.py migrate
+Create superuser (optional)
+
+bash
+
+python manage.py createsuperuser
+Start Django server
+
+bash
+
+python manage.py runserver
+Backend will run at http://127.0.0.1:8000/
+
+Frontend Setup
+Navigate to frontend directory
+
+bash
+
+cd frontend
+Install dependencies
+
+bash
+
+npm install
+Start React development server
+
+bash
+
+npm start
+Frontend will run at http://localhost:3000/
+
+🔌 API Endpoints
+Base URL: http://127.0.0.1:8000/api/
+
+Method	Endpoint	Description
+GET	/patients/	Get all patients
+POST	/patients/	Create new patient
+GET	/patients/{id}/	Get single patient
+PUT	/patients/{id}/	Update patient (full)
+PATCH	/patients/{id}/	Update patient (partial)
+DELETE	/patients/{id}/	Delete patient
+POST	/patients/{id}/discharge/	Discharge patient
+Query Parameters
+Search: ?search=name
+Filter by Ward: ?ward=ICU
+Filter by Department: ?department=Cardiology
+Filter by Doctor: ?doctor=Dr. Sharma
+Filter by Status: ?status=Admitted
+Multiple filters: ?ward=ICU&status=Admitted
+📸 Screenshots
+(Screenshots will be added here after deployment)
+
+Dashboard View
+[Image blocked: Dashboard]
+
+Add Patient Form
+[Image blocked: Add Patient]
+
+Edit Patient Form
+[Image blocked: Edit Patient]
+
+Mobile View
+[Image blocked: Mobile View]
+
+✅ Validation Rules
+Name
+Required field
+Must contain only letters, spaces, and periods
+Example: "John Doe", "Dr. Smith"
+Age
+Required field
+Must be a number between 0 and 120
+Gender
+Required field
+Must select from: Male, Female, Other
+Ward
+Required field
+Options: General Ward, ICU, Private Ward, Emergency Ward, Pediatric Ward
+Department
+Required field
+Options: Cardiology, Neurology, Orthopedics, Pediatrics, General Medicine, Surgery, Emergency
+Doctor
+Required field
+Options: Dr. Sharma, Dr. Patel, Dr. Kumar, Dr. Singh, Dr. Reddy, Dr. Gupta, Dr. Mehta
+Admission Date
+Required field
+Must be today's date or a past date
+Cannot be a future date
+Status
+Options: Admitted, Discharged
+Defaults to "Admitted" for new patients
+🚀 Deployment
+Frontend (Vercel/Netlify)
+Build command: npm run build
+Publish directory: build
+Environment variables: Set REACT_APP_API_URL to backend URL
+Backend (Render/Railway/PythonAnywhere)
+Python version: 3.13
+Build command: pip install -r requirements.txt
+Start command: gunicorn patient_management.wsgi:application
+Environment variables: Database credentials, SECRET_KEY, ALLOWED_HOSTS
+👨‍💻 Developer
+Keshav H R
+
+GitHub: @keshavkeshavhr-svg
+Email: keshavkeshavhr@gmail.com
+📄 License
+This project is developed as part of the DScribe Full Stack Developer Internship selection process.
+
+🙏 Acknowledgments
+DScribe | Unriddle Technologies Pvt Ltd - For the internship opportunity
+Django Documentation - https://docs.djangoproject.com/
+React Documentation - https://react.dev/
+📝 Notes
+Login/signup functionality is NOT included (as per requirements)
+All data is stored persistently in MySQL database
+Frontend validation matches backend validation rules
+CORS is configured to allow frontend-backend communication
+Responsive design tested on multiple devices
+Last Updated: December 15, 2026
+
+
+
+---
