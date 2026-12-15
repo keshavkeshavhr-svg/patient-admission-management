@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Base URL for Django API
-const API_BASE_URL = 'http://127.0.0.1:8000/api';
+const API_BASE_URL = 'https://patient-admission-management-1-du7v.onrender.com/api';
 
 // Create axios instance with default config
 const api = axios.create({
