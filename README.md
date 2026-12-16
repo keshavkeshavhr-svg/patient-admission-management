@@ -14,11 +14,25 @@ A full-stack web application for managing hospital patient admissions, built wit
 - **Backend API:** https://patient-admission-management-1-du7v.onrender.com/api/patients/
 - **GitHub Repository:** https://github.com/keshavkeshavhr-svg/patient-admission-management
 
+---
+
+## ⚡ Quick Start Guide
+
+**For evaluators who want to run this project locally:**
+
+1. **Clone the repo**: `git clone https://github.com/keshavkeshavhr-svg/patient-admission-management.git`
+2. **Setup MySQL**: Create database `patient_management_db` and user `patient_admin`
+3. **Backend**: `cd backend` → activate venv → `pip install -r requirements.txt` → `python manage.py migrate` → `python manage.py runserver`
+4. **Frontend**: Open new terminal → `cd frontend` → `npm install` → `npm start`
+5. **Access**: Frontend at `http://localhost:3000/` | Backend API at `http://127.0.0.1:8000/api/patients/`
+
+👉 **Detailed step-by-step instructions below in [Installation & Setup](#-installation--setup)**
 
 ---
 
 ## 📋 Table of Contents
 
+- [Quick Start Guide](#-quick-start-guide)
 - [Features](#-features)
 - [Tech Stack](#️-tech-stack)
 - [Project Structure](#-project-structure)
@@ -161,43 +175,80 @@ Patient_admission/
    ```
 
 4. **Configure MySQL Database**
-   - Create a MySQL database named `patient_management_db`
-   - Create a MySQL user with appropriate permissions
-   - Update `settings.py` with your database credentials
+   
+   Open MySQL command line or MySQL Workbench and run:
+   ```sql
+   CREATE DATABASE patient_management_db;
+   CREATE USER 'patient_admin'@'localhost' IDENTIFIED BY 'your_password';
+   GRANT ALL PRIVILEGES ON patient_management_db.* TO 'patient_admin'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
 
-5. **Run migrations**
+5. **Update Django database settings**
+   
+   Open `backend/patient_management/settings.py` and update the DATABASES section:
+   ```python
+   DATABASES = {
+       'default': {
+           'ENGINE': 'django.db.backends.mysql',
+           'NAME': 'patient_management_db',
+           'USER': 'patient_admin',
+           'PASSWORD': 'your_password',  # Use your actual password
+           'HOST': 'localhost',
+           'PORT': '3306',
+       }
+   }
+   ```
+
+6. **Run migrations**
    ```bash
    python manage.py migrate
    ```
 
-6. **Create superuser (optional)**
+7. **Create superuser (optional)**
    ```bash
    python manage.py createsuperuser
    ```
+   Follow the prompts to create an admin account.
 
-7. **Start Django server**
+8. **Start Django server**
    ```bash
    python manage.py runserver
    ```
    Backend will run at `http://127.0.0.1:8000/`
+   
+   ✅ You should see: "Starting development server at http://127.0.0.1:8000/"
 
 ### Frontend Setup
 
-1. **Navigate to frontend directory**
+1. **Open a new terminal** (keep the backend server running)
+
+2. **Navigate to frontend directory**
    ```bash
    cd frontend
    ```
 
-2. **Install dependencies**
+3. **Install dependencies**
    ```bash
    npm install
    ```
+   This will install all required React packages.
 
-3. **Start React development server**
+4. **Start React development server**
    ```bash
    npm start
    ```
    Frontend will run at `http://localhost:3000/`
+   
+   ✅ Browser will automatically open with the application
+
+### Verify Installation
+
+1. **Backend Check**: Visit `http://127.0.0.1:8000/api/patients/` - You should see the Django REST Framework browsable API
+2. **Frontend Check**: Visit `http://localhost:3000/` - You should see the Patient Dashboard
+3. **Connection Test**: Try adding a new patient from the frontend
+
+---
 
 ## API Endpoints
 
