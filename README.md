@@ -617,13 +617,13 @@ GET /api/patients/?ward=ICU&department=Cardiology&status=Admitted
 ---
 
 ### 2. Add Patient Form
-![Add Patient](screenshots/add-patient.png)
+![Add Patient](screenshots/add_patient.png)
 *Modal form for adding new patients with validation*
 
 ---
 
 ### 3. Edit Patient Form
-![Edit Patient](screenshots/edit-patient.png)
+![Edit Patient](screenshots/edit_patient.png)
 *Edit existing patient information*
 
 ---
@@ -641,7 +641,7 @@ GET /api/patients/?ward=ICU&department=Cardiology&status=Admitted
 ---
 
 ### 6. Mobile Responsive View
-![Mobile View](screenshots/mobile-view.png)
+![Mobile View](screenshots/mobile_view.png)
 *Fully responsive design for mobile devices*
 
 ---
