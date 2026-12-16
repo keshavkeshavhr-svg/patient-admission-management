@@ -141,64 +141,63 @@ Patient_admission/
    ```bash
    git clone https://github.com/keshavkeshavhr-svg/patient-admission-management.git
    cd patient-admission-management
-Create and activate virtual environment
+   ```
 
-bash
+2. **Create and activate virtual environment**
+   ```bash
+   cd backend
+   python -m venv venv
 
-cd backend
-python -m venv venv
+   # Windows
+   venv\Scripts\activate
 
-# Windows
-venv\Scripts\activate
+   # Mac/Linux
+   source venv/bin/activate
+   ```
 
-# Mac/Linux
-source venv/bin/activate
-Install dependencies
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-bash
+4. **Configure MySQL Database**
+   - Create a MySQL database named `patient_management_db`
+   - Create a MySQL user with appropriate permissions
+   - Update `settings.py` with your database credentials
 
-pip install -r requirements.txt
-Configure MySQL Database
+5. **Run migrations**
+   ```bash
+   python manage.py migrate
+   ```
 
-Create a MySQL database named patient_management_db
-Create a MySQL user with appropriate permissions
-Update 
-settings.py
- with your database credentials
-Run migrations
+6. **Create superuser (optional)**
+   ```bash
+   python manage.py createsuperuser
+   ```
 
-bash
+7. **Start Django server**
+   ```bash
+   python manage.py runserver
+   ```
+   Backend will run at `http://127.0.0.1:8000/`
 
-python manage.py migrate
-Create superuser (optional)
+### Frontend Setup
 
-bash
+1. **Navigate to frontend directory**
+   ```bash
+   cd frontend
+   ```
 
-python manage.py createsuperuser
-Start Django server
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-bash
-
-python manage.py runserver
-Backend will run at http://127.0.0.1:8000/
-
-Frontend Setup
-Navigate to frontend directory
-
-bash
-
-cd frontend
-Install dependencies
-
-bash
-
-npm install
-Start React development server
-
-bash
-
-npm start
-Frontend will run at http://localhost:3000/
+3. **Start React development server**
+   ```bash
+   npm start
+   ```
+   Frontend will run at `http://localhost:3000/`
 
 ## API Endpoints
 
